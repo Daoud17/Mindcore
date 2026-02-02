@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Partners | mindcore-ip</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body>
+    <!-- ✅ SAME HEADER -->
+    <header class="top-header">
+      <nav class="nav-bar">
+        <a href="index.html" class="nav-logo">
+          <img src="assets/img/MC logo-01.png" alt="mindcore-ip logo" />
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li>
+            <a href="intellectual-property.html">Intellectual Property</a>
+          </li>
+          <li>
+            <a href="business-incorporation.html">Business Incorporation</a>
+          </li>
+          <li><a href="partners.html" class="active-link">Partners</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ✅ HERO BACKGROUND -->
+    <section class="partners-hero">
+      <div class="partners-hero-overlay"></div>
+    </section>
+
+    <!-- ✅ FORM SECTION -->
+    <section class="partners-form-section">
+      <div class="partners-form-container">
+        <h2>Become a Partner</h2>
+        <p>
+          Our partners are extremely important and help us accomplish our goals.
+          If you would like to partner with us, fill out the form below and one
+          of our staff members will get back to you as soon as possible, Or please contact us by email or phone.
+        </p>
+
+        <form class="partners-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullname">Full Name</label>
+              <input
+                type="text"
+                id="fullname"
+                placeholder="Enter your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input
+                type="text"
+                id="company"
+                placeholder="Enter company name"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                placeholder="example@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+961 ..." required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              rows="6"
+              placeholder="Write your message..."
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="partners-submit-btn">
+            Submit Request
+          </button>
+
+          <!-- ✅ Success Message -->
+          <p id="form-success" class="form-success-msg">
+            ✅ Form submitted successfully!
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ✅ FOOTER (same as contact.html) -->
+    <footer class="footer-simple">
+      <div class="footer-content-simple">
+        <img
+          src="assets/img/MC logo-01.png"
+          class="footer-logo"
+          alt="mindcore-ip logo"
+        />
+        <p class="footer-text">Powered By mindcore-ip.</p>
+      </div>
+    </footer>
+
+    <!-- ✅ JS -->
+    <script>
+      const form = document.querySelector(".partners-form");
+      const successMsg = document.getElementById("form-success");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault(); // stop page refresh
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        successMsg.style.display = "block";
+        form.reset();
+
+        setTimeout(() => {
+          successMsg.style.display = "none";
+        }, 4000);
+      });
+    </script>
+  </body>
+</html>
